@@ -11,12 +11,8 @@ import {
   Container,
   Divider,
   Grid2 as Grid,
-  List,
-  ListItem,
-  ListItemIcon,
   Typography,
 } from "@mui/material";
-import CircleIcon from "@mui/icons-material/Circle";
 import ContactUsForm from "../contactus/ContactUsForm";
 
 // ---- Content -------------------------------------------------------------
@@ -60,13 +56,6 @@ const experiences = [
     description: "Family reunions, clubs and community groups — designed around you.",
     image: "/images/hiking/nichiking.jpg",
   },
-];
-
-const fees = [
-  "Base Package: $250 for a 3-hour session, including up to 6 single kayaks or stand-up paddle boards (mix and match).",
-  "Additional Kayaks or Paddle boards: $30 per kayak or paddle board.",
-  "Extended Time: $75 per additional hour.",
-  "A deposit is required at the time of booking to secure your event. For more details or to customize your experience, please contact us directly.",
 ];
 
 // ---- Component -----------------------------------------------------------
@@ -261,19 +250,6 @@ const SpecialEvents = () => {
             We supply kayaks, stand-up paddle boards, life jackets and basic instruction so your group can focus on the
             experience. Our team is dedicated to making every outing safe and memorable.
           </Typography>
-          <Typography variant="h5" sx={{ mb: 1, color: "text.primary" }}>
-            Fees
-          </Typography>
-          <List sx={{ mb: 3 }}>
-            {fees.map((fee) => (
-              <ListItem key={fee} sx={{ alignItems: "flex-start" }}>
-                <ListItemIcon sx={{ minWidth: 28, mt: "0.45rem" }}>
-                  <CircleIcon sx={{ fontSize: 8, color: "text.secondary" }} />
-                </ListItemIcon>
-                <Typography sx={{ color: "text.secondary" }}>{fee}</Typography>
-              </ListItem>
-            ))}
-          </List>
           <ContactUsForm />
         </Container>
       </Box>

@@ -49,16 +49,28 @@ export default function Navigation() {
           </Link>
 
           {/* Title */}
-          <Typography
-            variant="h6"
-            sx={{
-              flexGrow: 1,
-              ml: 2,
-              fontSize: { xs: "1rem", sm: "1.25rem" }, // Responsive font size
-            }}
-          >
-            Red Tails Outdoors
-          </Typography>
+          <Box sx={{ flexGrow: 1, ml: 2 }}>
+            <Typography
+              variant="h6"
+              sx={{
+                fontSize: { xs: "1rem", sm: "1.25rem" }, // Responsive font size
+                lineHeight: 1.2,
+              }}
+            >
+              Red Tails Outdoors
+            </Typography>
+            {/* Brand tagline — hidden on phones to keep the header compact */}
+            <Typography
+              sx={{
+                display: { xs: "none", sm: "block" },
+                fontStyle: "italic",
+                fontSize: "0.95rem",
+                color: "primary.main",
+              }}
+            >
+              Explore Your Wild.
+            </Typography>
+          </Box>
 
           {/* Buttons for larger screens */}
           <Box sx={{ display: { xs: "none", md: "flex" } }}>

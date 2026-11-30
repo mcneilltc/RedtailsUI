@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -9,28 +9,40 @@ import {
   CardActionArea,
   CardContent,
   Container,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   Divider,
   Grid2 as Grid,
+  IconButton,
   Typography,
 } from "@mui/material";
-import ContactUsForm from "../contactus/ContactUsForm";
+import CloseIcon from "@mui/icons-material/Close";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 // ---- Content -------------------------------------------------------------
 // Edit these objects to change the featured event or the experience cards.
 
 const featuredEvent = {
   eyebrow: "Featured Signature Experience",
-  title: "2027 Outdoor Wellness Retreat",
-  meta: "June 2027 | North Carolina Mountains",
+  title: "2027 Mountain Wellness Retreat",
+  meta: "June 11 – 14, 2027 | North Carolina Mountains",
   description:
     "Step away from the everyday. Experience a mountain getaway that brings together outdoor adventure, mental wellness, physical fitness and meaningful connections.",
-  image: "/images/camping/scott-goodwill-camping.jpg",
+  image: "/images/logos/2027MountainWellnessRetreat.png",
+  imageAlt:
+    "2027 Mountain Wellness Retreat flyer: Adventure, Wellness, Connection. June 11–14, 2027, North Carolina Mountains.",
   ctaLabel: "Discover the Retreat",
-  ctaHref: "#plan-your-event",
+  // Retreat booklet shown in a pop-up when "Discover the Retreat" is clicked
+  bookletUrl: "https://online.fliphtml5.com/zummf/wvbn/#p=1",
+  // Where the "Book It" button in the pop-up goes — swap in the booking link when ready
+  bookLabel: "Book It",
+  bookHref: "https://book.peek.com/s/c76e9d6c-44fd-4cda-821d-fc3611e33423/qjZJJ",
   pillars: [
-    { label: "Adventure", image: "/images/kayaks/dapo-olusola.jpg" },
-    { label: "Wellness", image: "/images/hiking/hiking.png" },
-    { label: "Connection", image: "/images/camping/autumn-mott-rodeheaver-camping.jpg" },
+    { label: "Adventure", image: "/images/logos/Bridge_Aerial.jpeg" },
+    { label: "Wellness", image: "/images/logos/wellness.jpeg" },
+    { label: "Connection", image: "/images/logos/connection.png" },
   ],
 };
 
@@ -38,29 +50,25 @@ const experiences = [
   {
     title: "Corporate & Organizational Outings",
     description: "Build stronger teams beyond the workplace.",
-    image: "/images/kayaks/kayaking.png",
+    image: "/images/logos/corpevent.jpeg",
   },
   {
     title: "Private Celebrations",
     description: "Celebrate life's moments in the outdoors.",
-    image: "/images/people/ian-schneider-event.jpg",
-  },
-  {
-    title: "Scouting Adventures",
-    description:
-      "Gear and expert guidance for Scouts working on rank requirements and paddle sports merit badges.",
-    image: "/images/kayaks/john-salvino.jpg",
+    image: "/images/logos/Specialevents.png",
   },
   {
     title: "Custom Group Experiences",
-    description: "Family reunions, clubs and community groups — designed around you.",
-    image: "/images/hiking/nichiking.jpg",
+    description: "Personalized adventures for your community or group.",
+    image: "/images/logos/KayakMM.png",
   },
 ];
 
 // ---- Component -----------------------------------------------------------
 
 const SpecialEvents = () => {
+  const [bookletOpen, setBookletOpen] = useState(false);
+
   return (
     <>
       {/* Hero */}
@@ -87,7 +95,7 @@ const SpecialEvents = () => {
           component="h1"
           sx={{ fontWeight: "bold", fontSize: { xs: "2rem", md: "2.75rem" }, mb: 1.5 }}
         >
-          Beyond the Ordinary.
+          Beyond the Ordinary
         </Typography>
         <Typography sx={{ color: "#d2b48c", fontSize: { xs: "1.35rem", md: "1.75rem" }, mb: 2 }}>
           Special Events &amp; Experiences
@@ -98,21 +106,8 @@ const SpecialEvents = () => {
       </Box>
 
       {/* Purpose + featured event */}
-      <Box sx={{ bgcolor: "background.default", py: { xs: 5, md: 7 } }}>
+      <Box sx={{ bgcolor: "background.default", py: { xs: 7, md: 9 } }}>
         <Container maxWidth="lg">
-          <Typography
-            sx={{ textAlign: "center", letterSpacing: "0.08em", textTransform: "uppercase", color: "text.secondary", mb: 2 }}
-          >
-            Adventures with Purpose
-          </Typography>
-          <Typography
-            sx={{ textAlign: "center", fontSize: { xs: "1.1rem", md: "1.35rem" }, color: "text.primary", maxWidth: 900, mx: "auto" }}
-          >
-            Through unique outdoor experiences, professional collaborations and community partnerships, Red Tails
-            Outdoors brings people together to explore, reconnect and grow.
-          </Typography>
-
-          <Divider sx={{ my: { xs: 4, md: 5 } }} />
 
           <Typography
             component="h2"
@@ -122,10 +117,11 @@ const SpecialEvents = () => {
           </Typography>
 
           <Card elevation={3} sx={{ borderRadius: 3, overflow: "hidden", bgcolor: "background.paper" }}>
-            <Box sx={{ position: "relative", height: { xs: 240, sm: 340, md: 460 } }}>
+            {/* The flyer has text on it, so it is shown whole at its own 16:9 shape. */}
+            <Box sx={{ position: "relative", aspectRatio: "1670 / 941" }}>
               <Image
                 src={featuredEvent.image}
-                alt={featuredEvent.title}
+                alt={featuredEvent.imageAlt}
                 fill
                 sizes="(max-width: 1200px) 100vw, 1200px"
                 style={{ objectFit: "cover" }}
@@ -133,7 +129,13 @@ const SpecialEvents = () => {
             </Box>
             <CardContent sx={{ p: { xs: 2.5, md: 4 } }}>
               <Typography
-                sx={{ letterSpacing: "0.08em", textTransform: "uppercase", color: "#8b5e3c", fontSize: "0.95rem", mb: 1 }}
+                sx={{
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  color: (t) => (t.palette.mode === "dark" ? "#c9b68c" : "#8b5e3c"),
+                  fontSize: "0.95rem",
+                  mb: 1,
+                }}
               >
                 {featuredEvent.eyebrow}
               </Typography>
@@ -170,8 +172,7 @@ const SpecialEvents = () => {
               </Grid>
 
               <Button
-                component={Link}
-                href={featuredEvent.ctaHref}
+                onClick={() => setBookletOpen(true)}
                 fullWidth
                 size="large"
                 variant="contained"
@@ -189,12 +190,66 @@ const SpecialEvents = () => {
               </Button>
             </CardContent>
           </Card>
-
-          <Typography sx={{ textAlign: "center", color: "text.secondary", opacity: 0.85, mt: 3, fontSize: "1.1rem" }}>
-            More extraordinary experiences coming soon.
-          </Typography>
         </Container>
       </Box>
+
+      {/* Retreat booklet pop-up */}
+      <Dialog
+        open={bookletOpen}
+        onClose={() => setBookletOpen(false)}
+        fullWidth
+        maxWidth="lg"
+        aria-labelledby="retreat-booklet-title"
+        PaperProps={{ sx: { borderRadius: 3, bgcolor: "background.paper" } }}
+      >
+        <DialogTitle
+          id="retreat-booklet-title"
+          sx={{ display: "flex", alignItems: "center", gap: 1, pr: 1, color: "text.primary", fontWeight: "bold" }}
+        >
+          <Box sx={{ flexGrow: 1 }}>{featuredEvent.title}</Box>
+          <IconButton aria-label="Close booklet" onClick={() => setBookletOpen(false)} sx={{ color: "text.primary" }}>
+            <CloseIcon />
+          </IconButton>
+        </DialogTitle>
+        <DialogContent dividers sx={{ p: 0, height: { xs: "65vh", md: "75vh" } }}>
+          <Box
+            component="iframe"
+            src={featuredEvent.bookletUrl}
+            title={`${featuredEvent.title} booklet`}
+            allowFullScreen
+            sx={{ display: "block", width: "100%", height: "100%", border: 0 }}
+          />
+        </DialogContent>
+        <DialogActions sx={{ px: 3, py: 2, gap: 1, flexWrap: "wrap" }}>
+          <Button
+            href={featuredEvent.bookletUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            endIcon={<OpenInNewIcon />}
+            sx={{ textTransform: "none", color: "text.secondary", mr: "auto" }}
+          >
+            Open booklet in a new tab
+          </Button>
+          <Button
+            component={Link}
+            href={featuredEvent.bookHref}
+            variant="contained"
+            size="large"
+            sx={{
+              px: 5,
+              fontWeight: "bold",
+              textTransform: "none",
+              fontSize: "1.1rem",
+              borderRadius: 2,
+              bgcolor: "#c9b68c",
+              color: "#1f2b25",
+              "&:hover": { bgcolor: "#d8c8a2" },
+            }}
+          >
+            {featuredEvent.bookLabel}
+          </Button>
+        </DialogActions>
+      </Dialog>
 
       {/* Experience cards */}
       <Box sx={{ bgcolor: "#141816", color: "#fdfaf6", py: { xs: 5, md: 7 } }}>
@@ -211,15 +266,15 @@ const SpecialEvents = () => {
 
           <Grid container spacing={3}>
             {experiences.map((exp) => (
-              <Grid key={exp.title} size={{ xs: 12, sm: 6 }}>
+              <Grid key={exp.title} size={{ xs: 12, sm: 6, md: 4 }}>
                 <Card elevation={0} sx={{ bgcolor: "transparent", color: "inherit", height: "100%" }}>
-                  <CardActionArea component={Link} href="#plan-your-event" sx={{ borderRadius: 3 }}>
+                  <CardActionArea component={Link} href="/contactus-page" sx={{ borderRadius: 3 }}>
                     <Box sx={{ position: "relative", aspectRatio: "4 / 3", borderRadius: 3, overflow: "hidden" }}>
                       <Image
                         src={exp.image}
                         alt={exp.title}
                         fill
-                        sizes="(max-width: 600px) 100vw, 600px"
+                        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px"
                         style={{ objectFit: "cover", transition: "transform 0.3s" }}
                       />
                     </Box>
@@ -234,23 +289,27 @@ const SpecialEvents = () => {
               </Grid>
             ))}
           </Grid>
-        </Container>
-      </Box>
 
-      {/* Pricing + contact */}
-      <Box id="plan-your-event" sx={{ bgcolor: "background.default", py: { xs: 5, md: 7 }, scrollMarginTop: "80px" }}>
-        <Container maxWidth="md">
-          <Typography
-            component="h2"
-            sx={{ textAlign: "center", fontWeight: "bold", fontSize: { xs: "1.75rem", md: "2.25rem" }, color: "text.primary", mb: 2 }}
+          <Button
+            component={Link}
+            href="/contactus-page"
+            fullWidth
+            size="large"
+            variant="contained"
+            sx={{
+              mt: 3,
+              py: 1.75,
+              fontSize: "1.15rem",
+              fontWeight: "bold",
+              textTransform: "none",
+              borderRadius: 2,
+              bgcolor: "#c9b68c",
+              color: "#1f2b25",
+              "&:hover": { bgcolor: "#d8c8a2" },
+            }}
           >
-            Plan Your Event
-          </Typography>
-          <Typography sx={{ color: "text.secondary", mb: 3, textAlign: "center" }}>
-            We supply kayaks, stand-up paddle boards, life jackets and basic instruction so your group can focus on the
-            experience. Our team is dedicated to making every outing safe and memorable.
-          </Typography>
-          <ContactUsForm />
+            Request a Custom Experience
+          </Button>
         </Container>
       </Box>
     </>

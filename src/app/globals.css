@@ -18,16 +18,16 @@
 
 .dark {
   /* Dark theme variables - Accessible */
-  --background: #1a1412;
-  --background-secondary: #2d241f;
-  --foreground: #fdfaf6;
-  --foreground-secondary: #d4c5b9;
-  --primary: #e05e5f; /* Accessible lighter maroon */
-  --primary-hover: #ef7677;
-  --secondary: #66bb6a; /* Accessible lighter green */
-  --secondary-hover: #81c784;
-  --accent: #8b5e3c; /* Dark tan */
-  --accent-hover: #6e462e;
+  --background: #17201b;
+  --background-secondary: #1f2b25;
+  --foreground: #f3f1ea;
+  --foreground-secondary: #d6d2c4;
+  --primary: #c9b68c; /* Tan accent */
+  --primary-hover: #d8c8a2;
+  --secondary: #8fae8b; /* Sage */
+  --secondary-hover: #a5c0a1;
+  --accent: #c9b68c; /* Tan */
+  --accent-hover: #b8a57b;
 }
 
 body {

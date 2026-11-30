@@ -106,6 +106,14 @@ const ContactUs = () => {
             </MuiLink>
           ))}
         </Box>
+        {/* Brand sign-off */}
+        <Box sx={{ mt: 5 }}>
+          <Typography
+            sx={{ fontStyle: "italic", fontSize: { xs: "1.2rem", md: "1.4rem" }, color: "primary.main" }}
+          >
+            Explore Your Wild.
+          </Typography>
+        </Box>
         {/* Year may differ between build time and the visitor's clock */}
         <Typography variant="body2" color="text.secondary" sx={{ mt: 4 }} suppressHydrationWarning>
           ©{new Date().getFullYear()} by Red Tails Outdoors, LLC.

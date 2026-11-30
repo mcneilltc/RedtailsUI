@@ -24,27 +24,29 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         }
     }, []);
 
-    useEffect(() => {
-        // Save the theme preference to local storage
-        localStorage.setItem('theme', darkMode ? 'dark' : 'light');
-    }, [darkMode]);
-
     const theme = createTheme({
         palette: {
             mode: darkMode ? 'dark' : 'light',
             primary: {
-                main: darkMode ? '#e05e5f' : '#9e2a2b', // Accessible maroon variants
+                main: darkMode ? '#c9b68c' : '#9e2a2b', // Dark: tan accent / Light: maroon
             },
             secondary: {
-                main: darkMode ? '#66bb6a' : '#006837', // Accessible green variants
+                main: darkMode ? '#8fae8b' : '#006837', // Dark: sage / Light: green
             },
             background: {
-                default: darkMode ? '#1a1412' : '#fdfaf6', // Dark/Light warm background
-                paper: darkMode ? '#2d241f' : '#f3e8d6', 
+                default: darkMode ? '#17201b' : '#fdfaf6', // Dark: deep forest / Light: warm cream
+                paper: darkMode ? '#1f2b25' : '#f3e8d6', // Dark: forest green panels 
             },
             text: {
-                primary: darkMode ? '#fdfaf6' : '#800000', // Accessible text primary (original maroon)
-                secondary: darkMode ? '#d4c5b9' : '#800000', // Accessible text secondary (original maroon)
+                primary: darkMode ? '#f3f1ea' : '#800000', // Dark: soft cream / Light: maroon
+                secondary: darkMode ? '#d6d2c4' : '#800000', // Dark: muted cream / Light: maroon
+            },
+        },
+        components: {
+            // MUI lightens dark-mode surfaces with a white overlay; turn it off so
+            // panels and the nav bar stay true forest green.
+            MuiPaper: {
+                styleOverrides: { root: { backgroundImage: 'none' } },
             },
         },
         typography: {
@@ -53,7 +55,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     });
 
     const toggleTheme = () => {
-        setDarkMode((prevMode) => !prevMode);
+        // Save only on an explicit toggle, so the initial (light) render can't
+        // overwrite a saved "dark" preference before it's been read.
+        const next = !darkMode;
+        localStorage.setItem('theme', next ? 'dark' : 'light');
+        setDarkMode(next);
     };
 
     return (

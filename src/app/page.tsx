@@ -219,7 +219,47 @@ export default function Home() {
             >
               Upcoming Events
             </Typography>
-            <EventList limit={3} compact />
+
+            {/* Featured special event — sends visitors to the Special Events page */}
+            <Box
+              component={Link}
+              href="/special-events"
+              aria-label="2027 Mountain Wellness Retreat — view on the Special Events page"
+              sx={{
+                display: "block",
+                position: "relative",
+                aspectRatio: "1670 / 941",
+                maxWidth: 900,
+                mx: "auto",
+                mt: 4,
+                borderRadius: "12px",
+                overflow: "hidden",
+                transition: "transform 0.2s, box-shadow 0.2s",
+                "&:hover": { transform: "translateY(-2px)", boxShadow: 6 },
+              }}
+            >
+              <Image
+                src="/images/logos/2027MountainWellnessRetreat.png"
+                alt="2027 Mountain Wellness Retreat flyer: June 11–14, 2027, North Carolina Mountains."
+                fill
+                sizes="(max-width: 900px) 100vw, 900px"
+                style={{ objectFit: "cover" }}
+              />
+            </Box>
+            <Box sx={{ textAlign: "center", mt: 2 }}>
+              <Typography variant="h6" sx={{ fontWeight: "bold", color: "text.primary" }}>
+                2027 Mountain Wellness Retreat
+              </Typography>
+              <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>
+                June 11 – 14, 2027 | North Carolina Mountains
+              </Typography>
+              <Button component={Link} href="/special-events" variant="contained" color="primary">
+                View Special Events
+              </Button>
+            </Box>
+
+            {/* Regular events from data/events.ts still show here when there are any */}
+            <EventList limit={3} compact hideWhenEmpty />
           </Box>
         </Container>
 

@@ -111,9 +111,11 @@ type EventListProps = {
   category?: EventCategory;
   limit?: number;
   compact?: boolean;
+  /** Render nothing (instead of the "New events are on the way!" note) when there are no events. */
+  hideWhenEmpty?: boolean;
 };
 
-const EventList = ({ category, limit, compact = false }: EventListProps) => {
+const EventList = ({ category, limit, compact = false, hideWhenEmpty = false }: EventListProps) => {
   // Filter after mount so "upcoming" uses the visitor's current date rather
   // than the date the static page was built.
   const [upcoming, setUpcoming] = useState<RedtailsEvent[] | null>(null);
@@ -125,6 +127,7 @@ const EventList = ({ category, limit, compact = false }: EventListProps) => {
   if (upcoming === null) return null;
 
   if (upcoming.length === 0) {
+    if (hideWhenEmpty) return null;
     return (
       <Box sx={{ textAlign: "center", mt: 4, px: 2 }}>
         <Typography variant="h6" sx={{ color: "text.primary", mb: 1 }}>

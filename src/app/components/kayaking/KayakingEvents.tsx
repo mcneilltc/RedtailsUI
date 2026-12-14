@@ -4,6 +4,7 @@ import { Box, Button, Container, Typography } from "@mui/material";
 import Link from "next/link";
 import Banner from "../banner/Banner";
 import EventList from "../events/EventList";
+import PastEvents from "../events/PastEvents";
 // import Grid from "@mui/material/Grid2";
 
 const KayakingEvents = () => {
@@ -74,6 +75,7 @@ const KayakingEvents = () => {
               intentional, and unforgettable.{" "}
             </Typography>
             <EventList category="kayaking" />
+            <PastEvents category="kayaking" title="Past Kayaking Events" />
           </Box>
         </main>
       </Container>

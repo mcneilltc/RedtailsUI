@@ -3,10 +3,12 @@ import React, { useEffect, useState } from "react";
 import { Box, Button, Link, Typography } from "@mui/material";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import PlaceIcon from "@mui/icons-material/Place";
+import NextLink from "next/link";
 import {
   EventCategory,
   EventFlier,
   RedtailsEvent,
+  formatEventDate,
   getUpcomingEvents,
 } from "../../data/events";
 import { social } from "../../data/social";
@@ -84,7 +86,7 @@ export const EventCard = ({ event, compact = false }: EventCardProps) => {
         variant="body2"
         sx={{ color: "text.secondary", display: "flex", alignItems: "center", gap: 0.5 }}
       >
-        <CalendarMonthIcon fontSize="small" aria-hidden /> {event.displayDate}
+        <CalendarMonthIcon fontSize="small" aria-hidden /> {formatEventDate(event)}
       </Typography>
       <Typography
         variant="body2"
@@ -92,17 +94,35 @@ export const EventCard = ({ event, compact = false }: EventCardProps) => {
       >
         <PlaceIcon fontSize="small" aria-hidden /> {event.location}
       </Typography>
-      <Button
-        variant="contained"
-        color="primary"
-        sx={{ mt: "auto" }} // Keep buttons aligned when titles wrap differently
-        href={event.bookingUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Book ${event.title}`}
-      >
-        Book Now
-      </Button>
+      {/* mt: auto keeps buttons aligned when titles wrap differently */}
+      {event.soldOut ? (
+        <Button variant="contained" disabled sx={{ mt: "auto" }}>
+          Sold Out
+        </Button>
+      ) : event.bookingUrl ? (
+        <Button
+          variant="contained"
+          color="primary"
+          sx={{ mt: "auto" }}
+          href={event.bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Book ${event.title}`}
+        >
+          Book Now
+        </Button>
+      ) : (
+        <Button
+          variant="contained"
+          color="primary"
+          sx={{ mt: "auto" }}
+          component={NextLink}
+          href="/contactus-page"
+          aria-label={`Contact us to book ${event.title}`}
+        >
+          Contact Us to Book
+        </Button>
+      )}
     </Box>
   );
 };
@@ -115,16 +135,32 @@ type EventListProps = {
   hideWhenEmpty?: boolean;
 };
 
-const EventList = ({ category, limit, compact = false, hideWhenEmpty = false }: EventListProps) => {
-  // Filter after mount so "upcoming" uses the visitor's current date rather
-  // than the date the static page was built.
-  const [upcoming, setUpcoming] = useState<RedtailsEvent[] | null>(null);
-
+/**
+ * Approved events from the admin page, loaded in the browser so the lists use
+ * the visitor's current date rather than the date the page was built.
+ * null while loading.
+ */
+export const usePublishedEvents = () => {
+  const [events, setEvents] = useState<RedtailsEvent[] | null>(null);
   useEffect(() => {
-    setUpcoming(getUpcomingEvents(category).slice(0, limit));
-  }, [category, limit]);
+    let cancelled = false;
+    fetch("/api/events", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : []))
+      .catch(() => [])
+      .then((list: RedtailsEvent[]) => {
+        if (!cancelled) setEvents(list);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return events;
+};
 
-  if (upcoming === null) return null;
+const EventList = ({ category, limit, compact = false, hideWhenEmpty = false }: EventListProps) => {
+  const events = usePublishedEvents();
+  if (events === null) return null;
+  const upcoming = getUpcomingEvents(events, category).slice(0, limit);
 
   if (upcoming.length === 0) {
     if (hideWhenEmpty) return null;

@@ -76,12 +76,13 @@ export default function Home() {
                   borderRadius: "16px", // Rounded corners
                 }}
               >
-                <CardMedia>
+                {/* Image fills the card's full width at a 3:2 shape on every screen size */}
+                <CardMedia sx={{ position: "relative", aspectRatio: "3 / 2", width: "100%" }}>
                   <Image
                     src="/images/kayaks/dapo-olusola.jpg"
                     alt="Kayaking"
-                    width={400}
-                    height={140}
+                    fill
+                    sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 300px"
                     style={{ objectFit: "cover" }}
                   />
                 </CardMedia>
@@ -109,12 +110,13 @@ export default function Home() {
                   borderRadius: "16px", // Rounded corners
                 }}
               >
-                <CardMedia>
+                {/* Image fills the card's full width at a 3:2 shape on every screen size */}
+                <CardMedia sx={{ position: "relative", aspectRatio: "3 / 2", width: "100%" }}>
                   <Image
                     src="/images/hiking/nichiking.jpg"
                     alt="Hiking"
-                    width={400}
-                    height={140}
+                    fill
+                    sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 300px"
                     style={{ objectFit: "cover" }}
                   />
                 </CardMedia>
@@ -142,12 +144,13 @@ export default function Home() {
                   borderRadius: "16px", // Rounded corners
                 }}
               >
-                <CardMedia>
+                {/* Image fills the card's full width at a 3:2 shape on every screen size */}
+                <CardMedia sx={{ position: "relative", aspectRatio: "3 / 2", width: "100%" }}>
                   <Image
                     src="/images/camping/camp1.png"
                     alt="Camping"
-                    width={400}
-                    height={140}
+                    fill
+                    sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 300px"
                     style={{ objectFit: "cover" }}
                   />
                 </CardMedia>
@@ -175,12 +178,13 @@ export default function Home() {
                   borderRadius: "16px", // Rounded corners
                 }}
               >
-                <CardMedia>
+                {/* Image fills the card's full width at a 3:2 shape on every screen size */}
+                <CardMedia sx={{ position: "relative", aspectRatio: "3 / 2", width: "100%" }}>
                   <Image
                     src="/images/people/ian-schneider-event.jpg"
                     alt="Events"
-                    width={400}
-                    height={140}
+                    fill
+                    sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 300px"
                     style={{ objectFit: "cover" }}
                   />
                 </CardMedia>

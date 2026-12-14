@@ -1,31 +1,30 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Box, Button, Chip, Dialog, DialogContent, Typography, useMediaQuery, useTheme } from "@mui/material";
-import { Add } from "@mui/icons-material";
+import { Alert, Box, Button, Tab, Tabs, Typography } from "@mui/material";
+import type { RedtailsEvent } from "../../data/events";
 import type { ShopItem } from "../../lib/shop";
-import { formatPrice } from "../shop/ShopList";
-import ItemForm from "./ItemForm";
+import EventsAdmin from "./EventsAdmin";
+import ShopAdmin from "./ShopAdmin";
 
-const AdminDashboard = ({ items }: { items: ShopItem[] }) => {
+type AdminDashboardProps = {
+  /** null when event storage couldn't be reached. */
+  events: RedtailsEvent[] | null;
+  /** null when shop storage couldn't be reached. */
+  items: ShopItem[] | null;
+};
+
+const storageHelp = (
+  <>
+    Make sure a Vercel Blob store is connected to this project and BLOB_READ_WRITE_TOKEN is set
+    for this environment (run <code>vercel env pull</code> and restart for local development).
+  </>
+);
+
+const AdminDashboard = ({ events, items }: AdminDashboardProps) => {
   const router = useRouter();
-  const theme = useTheme();
-  const isPhone = useMediaQuery(theme.breakpoints.down("sm"));
-  // undefined = form closed, null = adding a new item, otherwise the item being edited
-  const [editing, setEditing] = useState<ShopItem | null | undefined>(undefined);
-
-  const closeForm = () => setEditing(undefined);
-  const handleSaved = () => {
-    closeForm();
-    router.refresh();
-  };
-
-  const handleDelete = async (item: ShopItem) => {
-    if (!window.confirm(`Delete "${item.title}"? This can't be undone.`)) return;
-    const res = await fetch(`/api/admin/products/${item.id}`, { method: "DELETE" });
-    if (res.ok) router.refresh();
-    else window.alert("Couldn't delete that item. Please try again.");
-  };
+  const [tab, setTab] = useState<"events" | "shop">("events");
+  const waitingCount = events?.filter((e) => e.status === "pending").length ?? 0;
 
   const handleSignOut = async () => {
     await fetch("/api/admin/logout", { method: "POST" });
@@ -34,91 +33,30 @@ const AdminDashboard = ({ items }: { items: ShopItem[] }) => {
 
   return (
     <Box sx={{ maxWidth: 800, mx: "auto", pb: 4 }}>
-      <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1, mb: 3 }}>
+      <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1, mb: 2 }}>
         <Typography variant="h5" sx={{ fontWeight: "bold", color: "text.primary", flexGrow: 1 }}>
-          Shop Admin
+          Red Tails Admin
         </Typography>
-        <Button href="/shop" target="_blank">
-          View Shop
-        </Button>
         <Button onClick={handleSignOut}>Sign Out</Button>
       </Box>
 
-      <Button
-        variant="contained"
-        startIcon={<Add />}
-        onClick={() => setEditing(null)}
-        fullWidth={isPhone}
-        sx={{ mb: 3 }}
-      >
-        Add Item
-      </Button>
+      <Tabs value={tab} onChange={(_e, value) => setTab(value)} sx={{ mb: 3, borderBottom: 1, borderColor: "divider" }}>
+        <Tab value="events" label={waitingCount > 0 ? `Events (${waitingCount} waiting)` : "Events"} />
+        <Tab value="shop" label="Shop" />
+      </Tabs>
 
-      {items.length === 0 && (
-        <Typography sx={{ color: "text.secondary" }}>
-          No items yet. Tap &ldquo;Add Item&rdquo; to list your first one.
-        </Typography>
-      )}
-
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-        {items.map((item) => (
-          <Box
-            key={item.id}
-            sx={{
-              display: "flex",
-              gap: 2,
-              p: 1.5,
-              alignItems: "center",
-              bgcolor: "background.paper",
-              border: "1px solid #ccc",
-              borderRadius: "8px",
-            }}
-          >
-            <Box
-              sx={{ width: 72, height: 72, flex: "none", borderRadius: "4px", overflow: "hidden", bgcolor: "action.hover" }}
-            >
-              {item.images[0] && (
-                <Box
-                  component="img"
-                  src={item.images[0]}
-                  alt=""
-                  sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                />
-              )}
-            </Box>
-            <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-              <Typography sx={{ fontWeight: "bold", color: "text.primary" }} noWrap>
-                {item.title}
-              </Typography>
-              <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                {formatPrice(item.price)}
-                {item.sold && <Chip label="Sold" size="small" sx={{ ml: 1 }} />}
-              </Typography>
-            </Box>
-            <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, gap: 0.5 }}>
-              <Button size="small" onClick={() => setEditing(item)}>
-                Edit
-              </Button>
-              <Button size="small" color="error" onClick={() => handleDelete(item)}>
-                Delete
-              </Button>
-            </Box>
-          </Box>
+      {tab === "events" &&
+        (events ? (
+          <EventsAdmin events={events} />
+        ) : (
+          <Alert severity="error">Couldn&apos;t reach event storage. {storageHelp}</Alert>
         ))}
-      </Box>
-
-      <Dialog open={editing !== undefined} onClose={closeForm} fullScreen={isPhone} fullWidth maxWidth="sm">
-        <DialogContent>
-          {editing !== undefined && (
-            <ItemForm
-              key={editing?.id ?? "new"}
-              item={editing ?? undefined}
-              onSaved={handleSaved}
-              onCancel={closeForm}
-            />
-          )}
-        </DialogContent>
-      </Dialog>
+      {tab === "shop" &&
+        (items ? (
+          <ShopAdmin items={items} />
+        ) : (
+          <Alert severity="error">Couldn&apos;t reach shop storage. {storageHelp}</Alert>
+        ))}
     </Box>
   );
 };

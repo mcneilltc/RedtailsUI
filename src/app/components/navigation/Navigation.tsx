@@ -12,16 +12,35 @@ import {
   Drawer,
   List,
   ListItem,
+  ListItemButton,
   ListItemText,
+  ListSubheader,
   Box,
+  Menu,
+  MenuItem,
 } from "@mui/material";
-import { Menu as MenuIcon, Brightness4, Brightness7 } from "@mui/icons-material";
+import {
+  Menu as MenuIcon,
+  Brightness4,
+  Brightness7,
+  KeyboardArrowDown,
+} from "@mui/icons-material";
 import { useTheme } from "../ThemeProvider";
 import PeekScript from "../PeekScript";
+
+// Pages grouped under the "Adventures" menu.
+const adventureLinks = [
+  { label: "Kayaking", href: "/kayaking" },
+  { label: "Kayaking Events", href: "/kayaking-events" },
+  { label: "Hiking", href: "/hiking-events" },
+  { label: "Camping", href: "/camping-events" },
+];
 
 export default function Navigation() {
   const { toggleTheme, darkMode } = useTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [adventuresAnchor, setAdventuresAnchor] = useState<HTMLElement | null>(null);
+  const closeAdventures = () => setAdventuresAnchor(null);
 
   // Toggle the drawer for mobile navigation
   const toggleDrawer = (open: boolean) => () => {
@@ -73,15 +92,43 @@ export default function Navigation() {
           </Box>
 
           {/* Buttons for larger screens */}
-          <Box sx={{ display: { xs: "none", md: "flex" } }}>
+          {/* Full links from 1200px up; smaller screens use the menu button */}
+          <Box sx={{ display: { xs: "none", lg: "flex" }, "& .MuiButton-root": { whiteSpace: "nowrap" } }}>
             <Button color="inherit" href="/">
               Home
             </Button>
-            <Button color="inherit" href="/about">
-              About Us
+            <Button
+              color="inherit"
+              id="adventures-button"
+              aria-controls={adventuresAnchor ? "adventures-menu" : undefined}
+              aria-haspopup="true"
+              aria-expanded={adventuresAnchor ? "true" : undefined}
+              onClick={(e) => setAdventuresAnchor(e.currentTarget)}
+              endIcon={<KeyboardArrowDown />}
+            >
+              Adventures
+            </Button>
+            <Menu
+              id="adventures-menu"
+              anchorEl={adventuresAnchor}
+              open={Boolean(adventuresAnchor)}
+              onClose={closeAdventures}
+              MenuListProps={{ "aria-labelledby": "adventures-button" }}
+            >
+              {adventureLinks.map((link) => (
+                <MenuItem key={link.href} component={Link} href={link.href} onClick={closeAdventures}>
+                  {link.label}
+                </MenuItem>
+              ))}
+            </Menu>
+            <Button color="inherit" href="/special-events">
+              Special Events
             </Button>
             <Button color="inherit" href="/shop">
               Shop
+            </Button>
+            <Button color="inherit" href="/about">
+              About Us
             </Button>
             <Button color="inherit" href="/faq">
               FAQ
@@ -114,8 +161,9 @@ export default function Navigation() {
           <IconButton
             color="inherit"
             edge="end"
-            sx={{ display: { xs: "flex", md: "none" } }}
+            sx={{ display: { xs: "flex", lg: "none" } }}
             onClick={toggleDrawer(true)}
+            aria-label="Open menu"
           >
             <MenuIcon />
           </IconButton>
@@ -138,11 +186,20 @@ export default function Navigation() {
             <ListItem component="a" href="/">
               <ListItemText primary="Home" />
             </ListItem>
-            <ListItem component="a" href="/about">
-              <ListItemText primary="About Us" />
+            <ListSubheader sx={{ bgcolor: "transparent", lineHeight: 2.5 }}>Adventures</ListSubheader>
+            {adventureLinks.map((link) => (
+              <ListItemButton key={link.href} component="a" href={link.href} sx={{ pl: 4 }}>
+                <ListItemText primary={link.label} />
+              </ListItemButton>
+            ))}
+            <ListItem component="a" href="/special-events">
+              <ListItemText primary="Special Events" />
             </ListItem>
             <ListItem component="a" href="/shop">
               <ListItemText primary="Shop" />
+            </ListItem>
+            <ListItem component="a" href="/about">
+              <ListItemText primary="About Us" />
             </ListItem>
             <ListItem component="a" href="/faq">
               <ListItemText primary="FAQ" />

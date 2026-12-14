@@ -4,6 +4,7 @@ import { Box, Button, Container, Typography } from "@mui/material";
 import Link from "next/link";
 import Banner from "../banner/Banner";
 import EventList from "../events/EventList";
+import PastEvents from "../events/PastEvents";
 // import Grid from '@mui/material/Grid2'; 
 
 const Camping = () => {
@@ -71,6 +72,7 @@ const Camping = () => {
               setting for an authentic outdoor retreat.{" "}
             </Typography>
             <EventList category="camping" />
+            <PastEvents category="camping" title="Past Camping Events" />
           </Box>
         </main>
       </Container>

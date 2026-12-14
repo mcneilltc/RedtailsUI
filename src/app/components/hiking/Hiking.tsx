@@ -3,6 +3,8 @@ import React, { useEffect, useState } from "react";
 import { Box, Button, Container, Typography } from "@mui/material";
 import Link from "next/link";
 import Banner from "../banner/Banner";
+import EventList from "../events/EventList";
+import PastEvents from "../events/PastEvents";
 
 const Hiking = () => {
   return (
@@ -87,12 +89,9 @@ const Hiking = () => {
             <Typography variant="body1" sx={{ color: "text.secondary", mb: 3 }}>
               - Support When Needed: Guides and assistance available, if needed.
             </Typography>
-            <Typography
-              variant="h5"
-              sx={{ fontWeight: "bold", color: "text.secondary", mb: 3 }}
-            >
-              Stay tuned for details about our upcoming hiking events!
-              </Typography>
+            {/* Hiking events added from the admin page; shows "New events are on the way!" when there are none */}
+            <EventList category="hiking" />
+            <PastEvents category="hiking" title="Past Hiking Events" />
             {/* <Link href="/coming-soon" passHref>
               <Button
                 variant="contained"

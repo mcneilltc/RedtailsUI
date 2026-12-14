@@ -20,6 +20,8 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import EventList from "../events/EventList";
+import PastEvents from "../events/PastEvents";
 
 // ---- Content -------------------------------------------------------------
 // Edit these objects to change the featured event or the experience cards.
@@ -190,6 +192,10 @@ const SpecialEvents = () => {
               </Button>
             </CardContent>
           </Card>
+
+          {/* More special events added from the admin page (hidden when there are none) */}
+          <EventList category="special" hideWhenEmpty />
+          <PastEvents category="special" title="Past Special Events" />
         </Container>
       </Box>
 

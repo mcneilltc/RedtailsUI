@@ -19,7 +19,7 @@ const MAX_PHOTO_SIZE_PX = 1600; // longest side after resizing
 // Phone photos are often 4000px+ and several MB. Shrink them before upload so
 // saving is quick on mobile data. Falls back to the original file if the
 // browser can't decode it.
-async function resizePhoto(file: File): Promise<File> {
+export async function resizePhoto(file: File): Promise<File> {
   try {
     const bitmap = await createImageBitmap(file);
     const scale = Math.min(1, MAX_PHOTO_SIZE_PX / Math.max(bitmap.width, bitmap.height));

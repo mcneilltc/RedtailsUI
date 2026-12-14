@@ -1,9 +1,14 @@
 "use client";
 import React, { useState } from "react";
-import { Box, Dialog, IconButton, Typography } from "@mui/material";
+import { Box, Button, Dialog, IconButton, Typography } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { EventCategory, RedtailsEvent, formatEventDate, getPastEvents } from "../../data/events";
 import { usePublishedEvents } from "./EventList";
+
+/** How many fliers show at first; "Show more" reveals the rest. */
+const INITIAL_COUNT = 8;
+/** The most past events ever shown on a page. Older ones stay in the admin's list. */
+const MAX_COUNT = 24;
 
 type PastEventsProps = {
   category?: EventCategory;
@@ -17,9 +22,11 @@ type PastEventsProps = {
 const PastEvents = ({ category, title = "Past Events" }: PastEventsProps) => {
   const events = usePublishedEvents();
   const [open, setOpen] = useState<RedtailsEvent | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   if (events === null) return null;
-  const past = getPastEvents(events, category).filter((event) => event.fliers.length > 0);
+  const past = getPastEvents(events, category).filter((event) => event.fliers.length > 0)
+    .slice(0, MAX_COUNT);
   if (past.length === 0) return null;
 
   return (
@@ -43,7 +50,7 @@ const PastEvents = ({ category, title = "Past Events" }: PastEventsProps) => {
           gap: 2,
         }}
       >
-        {past.map((event) => {
+        {(showAll ? past : past.slice(0, INITIAL_COUNT)).map((event) => {
           // Only the first flier, so English/Spanish pairs don't show twice.
           const flier = event.fliers[0];
           return (
@@ -78,6 +85,14 @@ const PastEvents = ({ category, title = "Past Events" }: PastEventsProps) => {
           );
         })}
       </Box>
+
+      {past.length > INITIAL_COUNT && (
+        <Box sx={{ textAlign: "center", mt: 3 }}>
+          <Button variant="outlined" color="primary" onClick={() => setShowAll((v) => !v)}>
+            {showAll ? "Show fewer" : `Show more past events (${past.length - INITIAL_COUNT})`}
+          </Button>
+        </Box>
+      )}
 
       <Dialog
         open={open !== null}
